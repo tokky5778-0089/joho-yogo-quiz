@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>情報処理 直前チェック｜用語マスター</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263449;
+      --surface: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #818cf8;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.6;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      padding: 16px 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .home-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .home-btn:hover {
+      background: #475569;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 20px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #7dd3fc, #c7d2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 8px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-btn-main {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn-main:active {
+      transform: scale(0.985);
+    }
+
+    .mode-btn-main .title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .mode-btn-main .desc {
+      font-size: 0.84rem;
+      opacity: 0.9;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .mode-btn-review {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.18));
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      transition: transform 0.15s;
+    }
+
+    .mode-btn-review:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cat-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .cat-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .cat-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-category-tag {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .choice-btn.correct .choice-index {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .choice-btn.wrong .choice-index {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--success-bg);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+    }
+
+    .feedback-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .feedback-box.is-correct .feedback-title {
+      color: #4ade80;
+    }
+
+    .feedback-box.is-wrong .feedback-title {
+      color: #f87171;
+    }
+
+    .feedback-answer {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .feedback-answer strong {
+      color: #fde047;
+      font-size: 1.05rem;
+    }
+
+    .next-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #0f172a;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .next-btn.show {
+      display: block;
+    }
+
+    /* Result View */
+    .result-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: conic-gradient(var(--primary) var(--pct, 0%), var(--surface) 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: var(--bg-card);
+    }
+
+    .score-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .score-points {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-max {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .result-summary {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-review {
+      width: 100%;
+      background: linear-gradient(135deg, #d97706, #dc2626);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mistake-item {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .mistake-q {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .mistake-a {
+      font-size: 0.85rem;
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .mistake-your {
+      font-size: 0.82rem;
+      color: #f87171;
+      margin-right: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="brand" onclick="goHome()">
+        <span class="brand-badge">直前チェック</span>
+        <span class="brand-title">情報処理 用語学習</span>
+      </div>
+      <button id="headerHomeBtn" class="home-btn hidden" onclick="goHome()">メニューへ</button>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="homeView">
+      <div class="card hero">
+        <h1>情報処理 用語マスター</h1>
+        <p>全243語から出題・類似語4択トレーニング（1問2点）</p>
+        <div class="stats-bar">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotal">243</div>
+            <div class="stat-label">収録用語数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statMastered">0</div>
+            <div class="stat-label">正解済み用語</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statWeak">0</div>
+            <div class="stat-label">要振り返り</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">総合学習モード（ランダム50問 / 100点満点）</div>
+      <button class="mode-btn-main" onclick="startComprehensive()">
+        <div>
+          <span class="title">総合学習スタート（50問）</span>
+          <span class="desc">全分野から毎回ランダムに50問抽出・1問2点</span>
+        </div>
+        <span style="font-size:1.5rem;font-weight:800;">▶</span>
+      </button>
+
+      <button id="homeReviewBtn" class="mode-btn-review" onclick="startSavedMistakes()" disabled>
+        <div>
+          <strong style="display:block;font-size:1rem;">振り返り学習（間違えた問題）</strong>
+          <span id="homeReviewDesc" style="font-size:0.82rem;">現在、間違えた問題はありません</span>
+        </div>
+        <span style="font-size:1.3rem;font-weight:800;">↻</span>
+      </button>
+
+      <div class="section-title">分野ごとの学習（各30問抽出 / 60点満点）</div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-header">
+        <span id="quizModePill" class="pill">総合学習</span>
+        <span id="quizProgressText">第 1 問 / 50 問</span>
+        <span id="quizScoreText">現在: 0 点</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <span id="qCategoryTag" class="q-category-tag">情報モラル</span>
+        <div id="qText" class="q-text">問題文がここに表示されます</div>
+      </div>
+
+      <div id="choicesList" class="choices-list"></div>
+
+      <div id="feedbackBox" class="feedback-box">
+        <div id="feedbackTitle" class="feedback-title"></div>
+        <div id="feedbackAnswer" class="feedback-answer"></div>
+      </div>
+
+      <button id="nextBtn" class="next-btn" onclick="nextQuestion()">次の問題へ</button>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="card result-hero">
+        <div id="scoreCircle" class="score-circle">
+          <div class="score-inner">
+            <div id="resultPoints" class="score-points">0点</div>
+            <div id="resultMax" class="score-max">/ 100点満点</div>
+          </div>
+        </div>
+        <div id="resultSummary" class="result-summary"></div>
+
+        <div class="action-stack">
+          <button id="retryMistakesBtn" class="btn-review hidden" onclick="retrySessionMistakes()">
+            振り返り（間違えた問題に再チャレンジ）
+          </button>
+          <button class="btn-primary" onclick="retrySameMode()">同じモードでもう一度学習する</button>
+          <button class="btn-secondary" onclick="goHome()">トップメニューに戻る</button>
+        </div>
+      </div>
+
+      <div id="mistakeListCard" class="card hidden">
+        <div class="section-title" style="color:#f87171;">間違えた問題の一覧</div>
+        <div id="mistakeList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Embedded dataset generated strictly from the '全用語' sheet
+    const QUIZ_DATA = {
+  "title": "情報処理検定 直前チェック 用語学習アプリ",
+  "sourceSheet": "全用語",
+  "totalTerms": 243,
+  "categories": [
+    "情報モラル",
+    "コンピュータシステムの概要",
+    "情報通信ネットワーク",
+    "情報セキュリティの確保と法規",
+    "プレゼンテーション",
+    "表の作成",
+    "関数の利用",
+    "グラフの作成"
+  ],
+  "terms": [
+    {
+      "id": 1,
+      "category": "情報モラル",
+      "no": 1,
+      "question": "著作物を公開するかどうか、どのように公開するかを決めることができる権利",
+      "answer": "公表権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 2,
+      "category": "情報モラル",
+      "no": 2,
+      "question": "著作物の作成者として氏名やペンネームを表示するかしないかを決めることができる権利",
+      "answer": "氏名表示権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 3,
+      "category": "情報モラル",
+      "no": 3,
+      "question": "著作物の標題や内容を著作者に無断で変更されることを防ぐ権利",
+      "answer": "同一性保持権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 4,
+      "category": "情報モラル",
+      "no": 4,
+      "question": "著作物である台本の内容を、直接公衆へ演劇などで披露することができる権利",
+      "answer": "上演権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 5,
+      "category": "情報モラル",
+      "no": 5,
+      "question": "著作物の原本や複製物を他の人へ渡すことができる権利",
+      "answer": "譲渡権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 6,
+      "category": "情報モラル",
+      "no": 6,
+      "question": "著作物の複製物を他の人へ貸し出すことができる権利。",
+      "answer": "貸与権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 7,
+      "category": "情報モラル",
+      "no": 7,
+      "question": "著作物の原本から写しを作成することができる権利。",
+      "answer": "複製権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 8,
+      "category": "情報モラル",
+      "no": 8,
+      "question": "著作物を公衆へ伝えるにあたって重要な役割を担っている者へ与えられる権利",
+      "answer": "著作隣接権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 9,
+      "category": "情報モラル",
+      "no": 9,
+      "question": "レコード製作者、実演家,有線放送事業者,放送事業者の四つを指し、著作隣接権が与えられる者。",
+      "answer": "著作隣接権者",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 10,
+      "category": "情報モラル",
+      "no": 10,
+      "question": "知的創造活動によって生み出されたものを保護する権利のうち、特許権、実用新案権、意匠権、「商標権を総称したもの。",
+      "answer": "産業財産権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 11,
+      "category": "情報モラル",
+      "no": 11,
+      "question": "自然法則を利用した技術的思想の創作のうち、高度なもの(発明)を一定期間独占的に利用できる権利",
+      "answer": "特許権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 12,
+      "category": "情報モラル",
+      "no": 12,
+      "question": "物品の形状、構造または組み合わせに係る考案(アイデア)を一定期間独占的に利用できる権利。",
+      "answer": "実用新案権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 13,
+      "category": "情報モラル",
+      "no": 13,
+      "question": "物品の形状、模様、色彩の組み合わせであるデザインを一定期間独占的に利用できる権利。",
+      "answer": "意匠権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 14,
+      "category": "情報モラル",
+      "no": 14,
+      "question": "他と識別するための文字や図形の組み合わせであるマークを一定期間独占的に利用できる権利",
+      "answer": "商標権",
+      "cluster": "著作権・知的財産"
+    },
+    {
+      "id": 15,
+      "category": "コンピュータシステムの概要",
+      "no": 1,
+      "question": "小型演算処理装置。演算回路と制御回路を集積して一つの半導体チップにしたもの。",
+      "answer": "MPU",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 16,
+      "category": "コンピュータシステムの概要",
+      "no": 2,
+      "question": "コンピュータの演算機能、制御機能を行う装置。CPUと同様の意味に用いられる。",
+      "answer": "プロセッサ",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 17,
+      "category": "コンピュータシステムの概要",
+      "no": 3,
+      "question": "CPUに内蔵された演算処理回路。数が多いほど演算速度は速い",
+      "answer": "コア",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 18,
+      "category": "コンピュータシステムの概要",
+      "no": 4,
+      "question": "一つのコアが内蔵されたCPU。演算を一つずつ順番に処理していく。",
+      "answer": "シングルコアプロセッサ",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 19,
+      "category": "コンピュータシステムの概要",
+      "no": 5,
+      "question": "複数のコアが内蔵されたCPU。演算の並列処理が可能になり高速に処理することができる",
+      "answer": "マルチコアプロセッサ",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 20,
+      "category": "コンピュータシステムの概要",
+      "no": 6,
+      "question": "CPUとメモリの間にある記憶装置。CPUが頻繁にアクセスするデータ一時を的に保存しておく",
+      "answer": "キャッシュメモリ",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 21,
+      "category": "コンピュータシステムの概要",
+      "no": 7,
+      "question": "メモリとハードディスクドライブとのデータのやり取りを高速化するための記憶装置。",
+      "answer": "ディスクキャッシュ",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 22,
+      "category": "コンピュータシステムの概要",
+      "no": 8,
+      "question": "補助記憶装置のことで、ハードディスクドライブ (HDD) や光学ドライブ、SSD, USBメモリどがある。",
+      "answer": "ドライブ",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 23,
+      "category": "コンピュータシステムの概要",
+      "no": 9,
+      "question": "ハードディスクから同じ磁気ヘッドの位置で読み書きできる同心円状の記録領域。",
+      "answer": "トラック",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 24,
+      "category": "コンピュータシステムの概要",
+      "no": 10,
+      "question": "ハードディスクでデータを読み書きする記録領域の最小の単位。トラックを等分した記録領域",
+      "answer": "セクタ",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 25,
+      "category": "コンピュータシステムの概要",
+      "no": 11,
+      "question": "複数のハードディスクから磁気ヘッドを移動させずに一度に読み書きできるトラックの集まりで、論理的な円筒状の記録領域。",
+      "answer": "シリンダ",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 26,
+      "category": "コンピュータシステムの概要",
+      "no": 12,
+      "question": "光ディスクに赤色レーザ光線を用いて最大約700MB読み書きできる記録媒体。おもに音楽データの記録に用いられる。",
+      "answer": "CD",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 27,
+      "category": "コンピュータシステムの概要",
+      "no": 13,
+      "question": "光ディスクに赤色レーザ光線を用いて約4.7GB以上読み書きできる記録媒体。おもに映像データの記録に用いられる。",
+      "answer": "DVD",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 28,
+      "category": "コンピュータシステムの概要",
+      "no": 14,
+      "question": "光ディスクに青紫色レーザ光線を用いて約25GB以上読み書きできる記録媒体。おもに高画質の映像データの記録に用いられる。",
+      "answer": "BD",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 29,
+      "category": "コンピュータシステムの概要",
+      "no": 15,
+      "question": "コンピュータシステムや通信回線などが一定時間内に処理できるデータ量やデータ転送量。",
+      "answer": "スループット",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 30,
+      "category": "コンピュータシステムの概要",
+      "no": 16,
+      "question": "コンピュータシステムに処理の実行を要求してから、最初の反応が返ってくるまでの時間。応答時間。",
+      "answer": "レスポンスタイム",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 31,
+      "category": "コンピュータシステムの概要",
+      "no": 17,
+      "question": "コンピュータシステムに処理の要求を開始してからすべての処理結果を受け取るまでにかかる時間。完了時間。",
+      "answer": "ターンアラウンドタイム",
+      "cluster": "CPU・プロセッサ"
+    },
+    {
+      "id": 32,
+      "category": "コンピュータシステムの概要",
+      "no": 18,
+      "question": "国際標準化機構。工業関連分野の国際標準規格を定める機関で、世界各国の標準化団体の代表で構成される。",
+      "answer": "ISO",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 33,
+      "category": "コンピュータシステムの概要",
+      "no": 19,
+      "question": "米国国家規格協会。アメリカの工業分野の規格の標準化を行う団体で、世界的に影響力のある規格を制定している。",
+      "answer": "ANSI",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 34,
+      "category": "コンピュータシステムの概要",
+      "no": 20,
+      "question": "日本産業規格。日本の産業製品やサービスに関する品質や安全性を統一するため、規格の標準化を行っている機関。",
+      "answer": "JIS",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 35,
+      "category": "コンピュータシステムの概要",
+      "no": 21,
+      "question": "コンピュータ「に命令を与える数値や文字列のこと",
+      "answer": "コード",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 36,
+      "category": "コンピュータシステムの概要",
+      "no": 22,
+      "question": "ANSI が制定した文字コード。半角の英字や数字、記号などの文字を7ビット (128種)で表現する",
+      "answer": "ASCIIコード",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 37,
+      "category": "コンピュータシステムの概要",
+      "no": 23,
+      "question": "JISで制定した日本語の文字コード。半角文字の1バイトのコードと漢字を含んだ全角文字の2 バイトのコードがある。",
+      "answer": "JISコード",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 38,
+      "category": "コンピュータシステムの概要",
+      "no": 24,
+      "question": "JISコードを改良した日本語の標準的な文字コード。日本語を全角・半角文字を問わず、すべて2バイトで表現する。",
+      "answer": "シフトJISコード",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 39,
+      "category": "コンピュータシステムの概要",
+      "no": 25,
+      "question": "アメリカの情報関連企業が中心となり、世界の主要言語を標準化した文字コード体系。",
+      "answer": "Unicode",
+      "cluster": "規格・文字コード"
+    },
+    {
+      "id": 40,
+      "category": "コンピュータシステムの概要",
+      "no": 26,
+      "question": "記録「媒体でファイルを分類、整理するために作られる保管場所のこと",
+      "answer": "ディレクトリ",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 41,
+      "category": "コンピュータシステムの概要",
+      "no": 27,
+      "question": "ファイルを階層構造で管理する場合、最上層にあるディレクトリ。",
+      "answer": "ルートディレクトリ",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 42,
+      "category": "コンピュータシステムの概要",
+      "no": 28,
+      "question": "ファイルを階層構造で管理する場合、ルートディレクトリの下位で管理されるすべてのディレクトリ。",
+      "answer": "サブディレクトリ",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 43,
+      "category": "コンピュータシステムの概要",
+      "no": 29,
+      "question": "ファイルを検索する際に、任意の文字列や一つの文字の代用として使う特殊な文字。",
+      "answer": "ワイルドカード",
+      "cluster": "記憶装置・ディスク"
+    },
+    {
+      "id": 44,
+      "category": "コンピュータシステムの概要",
+      "no": 30,
+      "question": "動画データと音声データを交互に記録して一つにまとめた動画のファイル形式。高画質だが圧縮しないためファイルサイズは大きくなる。",
+      "answer": "AVI",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 45,
+      "category": "コンピュータシステムの概要",
+      "no": 31,
+      "question": "動画や音声を効率よく圧縮し、ファイルサイズを小さくして保存するファイル形式。圧縮率により MPEG-1 MPEG-2, MPEG-4 などの規格がある。",
+      "answer": "MPEG",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 46,
+      "category": "コンピュータシステムの概要",
+      "no": 32,
+      "question": "画像を点の集まりとして記録するファイル形式。高画質だが圧縮しないためファイルサイズは非常に大きくなる。",
+      "answer": "BMP",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 47,
+      "category": "コンピュータシステムの概要",
+      "no": 33,
+      "question": "画質は劣化するが、高い圧縮率によりファイルサイズを大幅に小さくして保存できる画像のファイル形式。",
+      "answer": "JPEG",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 48,
+      "category": "コンピュータシステムの概要",
+      "no": 34,
+      "question": "イラストやアイコンなどの画像を圧縮して保存するファイル形式。256色と色数が少ないためファイルサイズが小さく、圧縮による画質の劣化もない。",
+      "answer": "GIF",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 49,
+      "category": "コンピュータシステムの概要",
+      "no": 35,
+      "question": "フルカラーの画像を圧縮しても画質を劣化させずに保存できるファイル形式。ピクセルごとに透明度を指定することもできる。",
+      "answer": "PNG",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 50,
+      "category": "コンピュータシステムの概要",
+      "no": 36,
+      "question": "Windows 標準の音声データのファイル形式。高音質だが圧縮しないためファイルサイズが大きくなる。",
+      "answer": "WAV",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 51,
+      "category": "コンピュータシステムの概要",
+      "no": 37,
+      "question": "MPEG-1 規格を利用した音声データのファイル形式で、高音質でファイルサイズを約1/10に圧縮して保存できる。",
+      "answer": "MP3",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 52,
+      "category": "コンピュータシステムの概要",
+      "no": 38,
+      "question": "電子ピアノなどの電子楽器とパソコンを接続して、楽曲データをやり取りするための演奏情報を記録する規格。",
+      "answer": "MIDI",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 53,
+      "category": "コンピュータシステムの概要",
+      "no": 39,
+      "question": "データをコンマで区切って並べたテキストファイルの形式。表計算ソフトやデータベースソフトのデータを保存するときに用いられる。",
+      "answer": "CSV",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 54,
+      "category": "コンピュータシステムの概要",
+      "no": 40,
+      "question": "コンピュータの機種や環境に影響されずに、閲覧することができる電子文書のファイル形式。",
+      "answer": "PDF",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 55,
+      "category": "情報通信ネットワーク",
+      "no": 1,
+      "question": "通信データを一定の大きさに分割し、宛先などの情報を付けて送信する単位。",
+      "answer": "パケット",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 56,
+      "category": "情報通信ネットワーク",
+      "no": 2,
+      "question": "データをパケット単位に分割し、宛先情報を付けて送受信する方式。",
+      "answer": "パケット交換",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 57,
+      "category": "情報通信ネットワーク",
+      "no": 3,
+      "question": "インターネットで標準的に用いられる通信プロトコル。",
+      "answer": "TCP/IP",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 58,
+      "category": "情報通信ネットワーク",
+      "no": 4,
+      "question": "コンピュータが接続されているネットワークそのものを表す番号。",
+      "answer": "ネットワークアドレス",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 59,
+      "category": "情報通信ネットワーク",
+      "no": 5,
+      "question": "各ネットワーク内にあるコンピュータやプリンタといった一台一台の機器を識別する番号",
+      "answer": "ホストアドレス",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 60,
+      "category": "情報通信ネットワーク",
+      "no": 6,
+      "question": "IPアドレスのうち、ネットワーク部とホスト部を区別するための数値。",
+      "answer": "サブネットマスク",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 61,
+      "category": "情報通信ネットワーク",
+      "no": 7,
+      "question": "インターネット上で一意に割り振られるIPアドレス。",
+      "answer": "グローバルIPアドレス",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 62,
+      "category": "情報通信ネットワーク",
+      "no": 8,
+      "question": "組織内で自由に割り当てることができる、内部ネットワーク専用のIPアドレス",
+      "answer": "プライベートIPアドレス",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 63,
+      "category": "情報通信ネットワーク",
+      "no": 9,
+      "question": "接続した機器に自動的にIPアドレスを割り当てるプロトコル。",
+      "answer": "DHCP",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 64,
+      "category": "情報通信ネットワーク",
+      "no": 10,
+      "question": "コンピュータやプリンタなどのネットワーク機器に一意に割り当てられたハードウェアの識別番号",
+      "answer": "MAC アドレス",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 65,
+      "category": "情報通信ネットワーク",
+      "no": 11,
+      "question": "拡張された SSID を意味し、複数のアクセスポイントで構成される一つのネットワークを識別するためのIDのこと。",
+      "answer": "ESSID",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 66,
+      "category": "情報通信ネットワーク",
+      "no": 12,
+      "question": "無線LAN接続時に表示されるネットワークの識別子",
+      "answer": "SSID",
+      "cluster": "IP・ネットワーク識別"
+    },
+    {
+      "id": 67,
+      "category": "情報通信ネットワーク",
+      "no": 13,
+      "question": "一定時間内に転送できるデータ量",
+      "answer": "通信速度",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 68,
+      "category": "情報通信ネットワーク",
+      "no": 14,
+      "question": "実際の通信速度が本来の通信速度に比べ、どの程度かを示す割合。",
+      "answer": "伝送効率",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 69,
+      "category": "情報通信ネットワーク",
+      "no": 15,
+      "question": "データを送信するのにかかる時間。",
+      "answer": "転送時間",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 70,
+      "category": "情報通信ネットワーク",
+      "no": 16,
+      "question": "1秒間に送信できるビット数を表す単位。",
+      "answer": "bps",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 71,
+      "category": "情報通信ネットワーク",
+      "no": 17,
+      "question": "スマートフォンのモバイルデータ通信を他の端末に共有する機能。",
+      "answer": "テザリング",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 72,
+      "category": "情報通信ネットワーク",
+      "no": 18,
+      "question": "Webサイトの利用履歴や設定情報を保存する小さなファイル",
+      "answer": "Cookie",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 73,
+      "category": "情報通信ネットワーク",
+      "no": 19,
+      "question": "データを構造的に記述するためのマークアップ言語。",
+      "answer": "XML",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 74,
+      "category": "情報通信ネットワーク",
+      "no": 20,
+      "question": "Webページの送受信に利用するプロトコル",
+      "answer": "HTTP",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 75,
+      "category": "情報通信ネットワーク",
+      "no": 21,
+      "question": "メールをサーバ上で管理しながら閲覧・操作できる受信方式の通信プロトコル。",
+      "answer": "IMAP4",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 76,
+      "category": "情報通信ネットワーク",
+      "no": 22,
+      "question": "IMAP4に対応したメールサーバ",
+      "answer": "IMAP サーバ",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 77,
+      "category": "情報通信ネットワーク",
+      "no": 23,
+      "question": "メールをサーバから端末にダウンロードして利用する受信方式の通信プロトコル。",
+      "answer": "POP3",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 78,
+      "category": "情報通信ネットワーク",
+      "no": 24,
+      "question": "POP3に対応したメールサーバ",
+      "answer": "POP サーバ",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 79,
+      "category": "情報通信ネットワーク",
+      "no": 25,
+      "question": "メールをメールサーバへ送信するときやメールサーバ同士がメールを転送する場合に使う通信プロトコル。",
+      "answer": "SMTP",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 80,
+      "category": "情報通信ネットワーク",
+      "no": 26,
+      "question": "SMTP に対応したメールサーバ。",
+      "answer": "SMTP サーバ",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 81,
+      "category": "情報通信ネットワーク",
+      "no": 27,
+      "question": "ネットワークを通じて複数の利用者がファイルを保存・共有できるサーバ",
+      "answer": "ファイルサーバ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 82,
+      "category": "情報通信ネットワーク",
+      "no": 28,
+      "question": "ネットワークに接続された複数端末からプリンタへの印刷を受け付けるサーバ。",
+      "answer": "プリントサーバ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 83,
+      "category": "情報通信ネットワーク",
+      "no": 29,
+      "question": "ネットワーク上でファイルを送受信するための通信プロトコル。",
+      "answer": "FTP",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 84,
+      "category": "情報通信ネットワーク",
+      "no": 30,
+      "question": "コンピュータをネットワークに接続するための拡張カード。",
+      "answer": "ネットワークインタフェースカード (NIC)",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 85,
+      "category": "情報通信ネットワーク",
+      "no": 31,
+      "question": "LANケーブルの中継や分岐に用いられる集線装置。",
+      "answer": "ハブ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 86,
+      "category": "情報通信ネットワーク",
+      "no": 32,
+      "question": "宛先MACアドレスを見て必要なポートだけにデータを送信することで、効率よく通信できるハブ。",
+      "answer": "スイッチングハブ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 87,
+      "category": "情報通信ネットワーク",
+      "no": 33,
+      "question": "異なるネットワーク同士を接続し、データを適切な経路に転送する機器",
+      "answer": "ルータ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 88,
+      "category": "情報通信ネットワーク",
+      "no": 34,
+      "question": "高速かつ大容量のデータ通信が可能な常時接続のインターネット回線の総称。",
+      "answer": "ブロードバンド",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 89,
+      "category": "情報通信ネットワーク",
+      "no": 35,
+      "question": "家庭や小規模オフィスで使われる、ADSLや光回線などのブロードバンド回線を利用してインターネットに接続するためのルータ。",
+      "answer": "ブロードバンドルータ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 90,
+      "category": "情報通信ネットワーク",
+      "no": 36,
+      "question": "光信号とデジタル信号を相互に変換するための装置",
+      "answer": "ONU",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 91,
+      "category": "情報通信ネットワーク",
+      "no": 37,
+      "question": "クライアントとインターネットの間に立ち、代理で通信を行うサーバ",
+      "answer": "プロキシサーバ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 92,
+      "category": "情報通信ネットワーク",
+      "no": 38,
+      "question": "インターネットを通じてデータを保存できるサービス。",
+      "answer": "オンラインストレージ",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 93,
+      "category": "情報通信ネットワーク",
+      "no": 39,
+      "question": "ネットワークに直接接続して使用するストレージ機器。",
+      "answer": "NAS",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 94,
+      "category": "情報通信ネットワーク",
+      "no": 40,
+      "question": "ネットワーク上にあるサーバを介して、ユーザ同士がファイルを保存・共有できるソフトウェア。",
+      "answer": "ファイル共有ソフトウェア",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 95,
+      "category": "情報通信ネットワーク",
+      "no": 41,
+      "question": "P2P (Peer to Peer) 技術を活用し、おもに個人同士が直接データをやり取りするためのソフトウェア。",
+      "answer": "ファイル交換ソフトウェア",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 96,
+      "category": "情報通信ネットワーク",
+      "no": 42,
+      "question": "組織内の情報共有とコミュニケーション効率化を目的としたソフトウェア。",
+      "answer": "グループウェア",
+      "cluster": "サーバ・ネットワーク機器"
+    },
+    {
+      "id": 97,
+      "category": "情報通信ネットワーク",
+      "no": 43,
+      "question": "データ圧縮によって、圧縮前と圧縮後のサイズの変化をバーセントで表した指標。",
+      "answer": "圧縮率",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 98,
+      "category": "情報通信ネットワーク",
+      "no": 44,
+      "question": "データを圧縮した後でも、解凍(展開)することで元データを完全に再現できる方式。",
+      "answer": "可逆圧縮",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 99,
+      "category": "情報通信ネットワーク",
+      "no": 45,
+      "question": "圧縮時に情報の一部を破棄することで、より高い圧縮率を得る方式。",
+      "answer": "非可逆圧縮",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 100,
+      "category": "情報通信ネットワーク",
+      "no": 46,
+      "question": "ファイルやフォルダを一つにまとめて圧縮できるファイル形式。",
+      "answer": "ZIP形式",
+      "cluster": "ファイル形式"
+    },
+    {
+      "id": 101,
+      "category": "情報通信ネットワーク",
+      "no": 47,
+      "question": "利用者が見たいとき、使いたいときにサービスやコンテンツを利用できる仕組み。",
+      "answer": "オンデマンド",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 102,
+      "category": "情報通信ネットワーク",
+      "no": 48,
+      "question": "音楽や動画などの受信データをダウンロードしながら同時に再生処理を行う通信技術。",
+      "answer": "ストリーミング",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 103,
+      "category": "情報通信ネットワーク",
+      "no": 49,
+      "question": "ネットワーク回線を通じて、外部システムと接続されている状態",
+      "answer": "オンライン",
+      "cluster": "通信速度・回線"
+    },
+    {
+      "id": 104,
+      "category": "情報通信ネットワーク",
+      "no": 50,
+      "question": "データが入力されると、その都度すぐに処理・応答する方式。",
+      "answer": "リアルタイム処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 105,
+      "category": "情報通信ネットワーク",
+      "no": 51,
+      "question": "データを一定期間や、一定量まとめて一括で処理する方法。",
+      "answer": "バッチ処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 106,
+      "category": "情報通信ネットワーク",
+      "no": 52,
+      "question": "オンライン処理を前提に設計された情報システム。",
+      "answer": "オンラインシステム",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 107,
+      "category": "情報通信ネットワーク",
+      "no": 53,
+      "question": "入力された情報に対して、制限時間内に処理と応答を行う処理方式。",
+      "answer": "リアルタイム処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 108,
+      "category": "情報通信ネットワーク",
+      "no": 54,
+      "question": "ネットワークを介して、サービスを提供する側(サーバ)と、サービスを利用する側(クライアント)が明確に分かれたシステム構成。",
+      "answer": "クライアントサーバシステム",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 109,
+      "category": "情報通信ネットワーク",
+      "no": 55,
+      "question": "トランザクションと呼ばれる分けることのできない複数の処理をまとめた一つの処理をリアルタイムで行う方式。",
+      "answer": "オンライントランザクション処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 110,
+      "category": "情報通信ネットワーク",
+      "no": 56,
+      "question": "メインフレームと呼ばれる基幹業務を支える高性能で大型なコンピュータなどが、すべてのデータ管理・処理を一括して行う方式。",
+      "answer": "集中処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 111,
+      "category": "情報通信ネットワーク",
+      "no": 57,
+      "question": "複数のコンピュータに処理を分散させる方式。",
+      "answer": "分散処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 112,
+      "category": "情報通信ネットワーク",
+      "no": 58,
+      "question": "複数のプロセッサやコアで複数のタスクや処理を同時に実行する方式。",
+      "answer": "並列処理",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 113,
+      "category": "情報通信ネットワーク",
+      "no": 59,
+      "question": "冗長性を持たない単一のコンピュータシステム",
+      "answer": "シンプレックスシステム",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 114,
+      "category": "情報通信ネットワーク",
+      "no": 60,
+      "question": "同じ機能を持つ二つのシステムを用意しておき、通常は片方のみを稼働させ、片方は待機させておくシステム。",
+      "answer": "デュプレックスシステム",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 115,
+      "category": "情報通信ネットワーク",
+      "no": 61,
+      "question": "同じ機能を持つ二つのシステムを同時稼働し、相互に監視・検証を行いながら処理を進める高信頼システム。",
+      "answer": "デュアルシステム",
+      "cluster": "圧縮・処理方式・システム構成"
+    },
+    {
+      "id": 116,
+      "category": "情報セキュリティの確保と法規",
+      "no": 1,
+      "question": "天災などにより、ハードウェアが物理的に損害を受けたり、サービスが停止したりする脅威",
+      "answer": "物理的脅威",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 117,
+      "category": "情報セキュリティの確保と法規",
+      "no": 2,
+      "question": "人が要因となり、情報が漏洩したり、破壊されたりする脅威",
+      "answer": "人的脅威",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 118,
+      "category": "情報セキュリティの確保と法規",
+      "no": 3,
+      "question": "情報技術を利用して、情報が漏洩したり、破壊されたりする脅威。",
+      "answer": "技術的脅威",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 119,
+      "category": "情報セキュリティの確保と法規",
+      "no": 4,
+      "question": "従業員や取引先、元従業員などが情報を盗む、破壊するなどし、損害を与えること",
+      "answer": "内部不正",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 120,
+      "category": "情報セキュリティの確保と法規",
+      "no": 5,
+      "question": "外部からの命令を受け、スパムメール送信やDDoS攻撃などの不正な動作を行うプログラム",
+      "answer": "ボット",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 121,
+      "category": "情報セキュリティの確保と法規",
+      "no": 6,
+      "question": "オフィスの自動化機能(マクロ機能)を利用して、ファイルを破壊するなどの不正な動作を行うプログラム。",
+      "answer": "マクロウイルス",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 122,
+      "category": "情報セキュリティの確保と法規",
+      "no": 7,
+      "question": "複数のコンピュータから同時に処理要求を行い、サービスを停止させる攻撃。",
+      "answer": "DDoS 攻撃",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 123,
+      "category": "情報セキュリティの確保と法規",
+      "no": 8,
+      "question": "単体のコンピュータから大量の処理要求を行い、サービスを停止させる攻撃",
+      "answer": "DoS 攻撃",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 124,
+      "category": "情報セキュリティの確保と法規",
+      "no": 9,
+      "question": "キー操作や画面を記録し、機密情報を外部へ送信するプログラム。",
+      "answer": "キーロガー",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 125,
+      "category": "情報セキュリティの確保と法規",
+      "no": 10,
+      "question": "正規のWebサイトを改ざんし、閲覧者に気づかれることなく不正な動作を実行するプログラム。",
+      "answer": "ガンブラー",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 126,
+      "category": "情報セキュリティの確保と法規",
+      "no": 11,
+      "question": "悪意を持って情報技術を利用する行為の総称。",
+      "answer": "クラッキング",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 127,
+      "category": "情報セキュリティの確保と法規",
+      "no": 12,
+      "question": "情報技術を使用せず、人の心理の隙をついて、機密情報を入手したりする行為の総称",
+      "answer": "ソーシャルエンジニアリング",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 128,
+      "category": "情報セキュリティの確保と法規",
+      "no": 13,
+      "question": "画面やキー操作を背後から覗き込むことで機密情報を盗み出す手法。",
+      "answer": "盗み見",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 129,
+      "category": "情報セキュリティの確保と法規",
+      "no": 14,
+      "question": "身体の特徴を利用して、個人を識別する方法",
+      "answer": "生体認証(バイオメトリクス認証)",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 130,
+      "category": "情報セキュリティの確保と法規",
+      "no": 15,
+      "question": "生体認証のうち、目、鼻、口の形や位置を利用して、個人を識別する方法",
+      "answer": "顔認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 131,
+      "category": "情報セキュリティの確保と法規",
+      "no": 16,
+      "question": "生体認証のうち 目の色のついた部分の模様を利用して、個人を識別する方法",
+      "answer": "虹彩認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 132,
+      "category": "情報セキュリティの確保と法規",
+      "no": 17,
+      "question": "生体認証のうち、指先や手などの血管の形状を利用して、個人を識別する方法。",
+      "answer": "静脈パターン認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 133,
+      "category": "情報セキュリティの確保と法規",
+      "no": 18,
+      "question": "生体認証のうち、目の奥の膜にある血管の形状を利用して、個人を識別する方法。",
+      "answer": "網膜認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 134,
+      "category": "情報セキュリティの確保と法規",
+      "no": 19,
+      "question": "生体認証のうち、声の周波数を利用して、個人を識別する方法",
+      "answer": "声紋認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 135,
+      "category": "情報セキュリティの確保と法規",
+      "no": 20,
+      "question": "知識、所持 生体の各要素のうち、二つ以上を組み合わせ、セキュリティを高める方法",
+      "answer": "多要素認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 136,
+      "category": "情報セキュリティの確保と法規",
+      "no": 21,
+      "question": "要素の数に限らず、認証を複数回行うことで、セキュリティを高める方法。",
+      "answer": "多段階認証",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 137,
+      "category": "情報セキュリティの確保と法規",
+      "no": 22,
+      "question": "生体認証において、正規の人物以外が認証を通過する割合",
+      "answer": "他人受入率",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 138,
+      "category": "情報セキュリティの確保と法規",
+      "no": 23,
+      "question": "生体認証において、正規の人物が認証を通過できない割合",
+      "answer": "本人拒否率",
+      "cluster": "認証・生体認証"
+    },
+    {
+      "id": 139,
+      "category": "情報セキュリティの確保と法規",
+      "no": 24,
+      "question": "外部からの不正アクセスや内部から外部への不正な通信を監視し遮断する装置",
+      "answer": "ファイアウォール",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 140,
+      "category": "情報セキュリティの確保と法規",
+      "no": 25,
+      "question": "外部のネットワークとも内部のネットワークとも隔離した、公開するサーバを設置する領域。",
+      "answer": "DMZ",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 141,
+      "category": "情報セキュリティの確保と法規",
+      "no": 26,
+      "question": "仮想的な専用線をインターネット上に設置することでセキュリティを高める仕組み",
+      "answer": "VPN",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 142,
+      "category": "情報セキュリティの確保と法規",
+      "no": 27,
+      "question": "誰が、いつ、どこに接続をしたのかを記録したファイル",
+      "answer": "アクセスログ",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 143,
+      "category": "情報セキュリティの確保と法規",
+      "no": 28,
+      "question": "盗聴や改ざんを防ぐための暗号化通信の方法で、送信側も受信側も同じ鍵を使用する",
+      "answer": "共通鍵暗号方式",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 144,
+      "category": "情報セキュリティの確保と法規",
+      "no": 29,
+      "question": "盗聴や改ざんを防ぐための暗号化通信の方法で、送信側が公開鍵、受信側が秘密鍵と異なる鍵を使用する方法。",
+      "answer": "公開鍵暗号方式",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 145,
+      "category": "情報セキュリティの確保と法規",
+      "no": 30,
+      "question": "公開鍵暗号方式と共通鍵暗号方式を組み合わせてそれぞれの欠点を補って暗号化通信を行う方法",
+      "answer": "セッション鍵方式",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 146,
+      "category": "情報セキュリティの確保と法規",
+      "no": 31,
+      "question": "電子署名のうち、公開鍵暗号方式を使用して署名を行う方法。",
+      "answer": "デジタル署名",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 147,
+      "category": "情報セキュリティの確保と法規",
+      "no": 32,
+      "question": "紙の署名捺印を電子上で行い、データ作成者の証明と改ざんされていないことを証明する方法。なりすましと改ざんを防ぐ。",
+      "answer": "電子署名",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 148,
+      "category": "情報セキュリティの確保と法規",
+      "no": 33,
+      "question": "電子証明書を発行する第三者機関。本人確認を行い、証明書を発行する。",
+      "answer": "認証局(CA)",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 149,
+      "category": "情報セキュリティの確保と法規",
+      "no": 34,
+      "question": "認証局が発行する公開鍵の情報などが記された証明書。",
+      "answer": "電子証明書",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 150,
+      "category": "情報セキュリティの確保と法規",
+      "no": 35,
+      "question": "電子署名と電子証明書を組み合わせ、電子上で本人確認を行う仕組み。",
+      "answer": "電子認証",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 151,
+      "category": "情報セキュリティの確保と法規",
+      "no": 36,
+      "question": "画像、音声,映像などのコンテンツに影響を与えずに任意の情報を埋め込む技術。",
+      "answer": "電子すかし",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 152,
+      "category": "情報セキュリティの確保と法規",
+      "no": 37,
+      "question": "補助記憶装置全体を一つのファイルとして暗号化し、普段の使い勝手を維持したまま暗号化や復号を行う仕組み。",
+      "answer": "ディスク暗号化",
+      "cluster": "セキュリティ技術・暗号化"
+    },
+    {
+      "id": 153,
+      "category": "情報セキュリティの確保と法規",
+      "no": 38,
+      "question": "HTTP を暗号化することによって盗聴や改ざんを防ぎ、安全に通信する仕組み。HTTPをSSL/TLS技術を使って暗号化する。",
+      "answer": "HTTPS",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 154,
+      "category": "情報セキュリティの確保と法規",
+      "no": 39,
+      "question": "インターネット通信において、通信経路上の盗聴や改ざんを防ぐために、暗号化通信を行う仕組み。",
+      "answer": "SSL/TLS",
+      "cluster": "Web・メールプロトコル"
+    },
+    {
+      "id": 155,
+      "category": "情報セキュリティの確保と法規",
+      "no": 40,
+      "question": "コンピュータやネットワーク上に展開される、現実とは異なる仮想的な空間。",
+      "answer": "サイバー空間",
+      "cluster": "脅威・サイバー攻撃"
+    },
+    {
+      "id": 156,
+      "category": "プレゼンテーション",
+      "no": 1,
+      "question": "自分の考えを相手が理解しやすいよう、言葉や行動を具体的に示し、納得・共感を得て、顧客や得意先、依頼主などの言動を引き起こすこと。",
+      "answer": "プレゼンテーション",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 157,
+      "category": "プレゼンテーション",
+      "no": 2,
+      "question": "正しい日本語、わかりやすい言葉、内容の明確化、聞き取りやすい話し方、話す速度などに注意する。",
+      "answer": "話し方の基本",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 158,
+      "category": "プレゼンテーション",
+      "no": 3,
+      "question": "ボディランゲージともいい、身ぶりや手ぶりなどのジェスチャー、表情や態度などによって行われる非言語コミュニケーション。",
+      "answer": "ノンバーバルコミュニケーション",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 159,
+      "category": "プレゼンテーション",
+      "no": 4,
+      "question": "言語によるコミュニケーション",
+      "answer": "バーバルコミュニケーション",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 160,
+      "category": "プレゼンテーション",
+      "no": 5,
+      "question": "聞き手の目を見て話をすること。全体への視線としては、客席の一番後ろの列から、「S字」「Z字」の形で見回すように動かすとよい。",
+      "answer": "アイコンタクト",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 161,
+      "category": "プレゼンテーション",
+      "no": 6,
+      "question": "手や指を使って形や大きさ、数字などを表すことで、話に合わせて手や体の動作を効果的に使って視覚に訴える手法。",
+      "answer": "ビジュアルハンド",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 162,
+      "category": "プレゼンテーション",
+      "no": 7,
+      "question": "序論、本論、結論の三段階で構成される話の構成の代表的な方法。",
+      "answer": "三段構成",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 163,
+      "category": "プレゼンテーション",
+      "no": 8,
+      "question": "三段構成で、プレゼンテーションの趣旨やねらいを明らかにする部分であり、本論に入っていくための助走の部分。",
+      "answer": "序論",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 164,
+      "category": "プレゼンテーション",
+      "no": 9,
+      "question": "三段構成で、プレゼンテーションの核心部分であり、最も多くの時間をさく部分",
+      "answer": "本論",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 165,
+      "category": "プレゼンテーション",
+      "no": 10,
+      "question": "三段構成で、プレゼンテーションで論じた内容を、最終的に意見としてまとめる部分。",
+      "answer": "結論",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 166,
+      "category": "プレゼンテーション",
+      "no": 11,
+      "question": "内容の構成で、先に結論を述べ、その主張の根拠となる情報を順番に説明していく方法",
+      "answer": "トップダウン方式",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 167,
+      "category": "プレゼンテーション",
+      "no": 12,
+      "question": "内容の構成で、主張の根拠となる情報を順番に取り上げ、それぞれの情報をすべて説明した後に最後に結論を述べる方法。",
+      "answer": "ボトムアップ方式",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 168,
+      "category": "プレゼンテーション",
+      "no": 13,
+      "question": "聞き手の中で、契約の決裁権・決定権を持つ重要人物。",
+      "answer": "キーパーソン",
+      "cluster": "プレゼン・コミュニケーション"
+    },
+    {
+      "id": 169,
+      "category": "プレゼンテーション",
+      "no": 14,
+      "question": "会議や上司への報告、業務改善などが該当するプレゼンテーションの方法。",
+      "answer": "報告型",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 170,
+      "category": "プレゼンテーション",
+      "no": 15,
+      "question": "セミナー(少人数を対象とする講習会)、技術解説などが該当するプレゼンテーションの方法。",
+      "answer": "解説型",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 171,
+      "category": "プレゼンテーション",
+      "no": 16,
+      "question": "商品・サービスの販売、新製品発表会などが該当するプレゼンテーションの方法。",
+      "answer": "提案型",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 172,
+      "category": "プレゼンテーション",
+      "no": 17,
+      "question": "対面形式で、1対1や2対2などの少人数で行われる。商談や営業(セールス)、担当者打ち合わせなどで活用するプレゼンテーションの形態。",
+      "answer": "商談形式",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 173,
+      "category": "プレゼンテーション",
+      "no": 18,
+      "question": "多くの聞き手と向かいあい、一斉に情報を提供する形式で行われる。新製品発表会や講演会、オリエンテーションなどで活用するプレゼンテーションの形態。",
+      "answer": "講演形式",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 174,
+      "category": "プレゼンテーション",
+      "no": 19,
+      "question": "複数の発表者(プレゼンター)が、依頼主や顧客を相手に順番に発表する形式で行われる。聞き手が発表者の意見を聞き、最もよい提案を選択し決定するプレゼンテーションの形態。",
+      "answer": "コンペティション形式",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 175,
+      "category": "プレゼンテーション",
+      "no": 20,
+      "question": "プレゼンテーションのツールで、手元の資料などをカメラで撮影して映像信号に変換する装置。",
+      "answer": "書画カメラ",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 176,
+      "category": "プレゼンテーション",
+      "no": 21,
+      "question": "レーザ光によりスクリーンに投影した内容を指し示すプレゼンテーションのツール。",
+      "answer": "レーザポインタ",
+      "cluster": "プレゼン構成・形式・ツール"
+    },
+    {
+      "id": 177,
+      "category": "表の作成",
+      "no": 1,
+      "question": "表計算ソフトウェアにおいて、データの入力や計算、グラフの作成などを行う複数の行と列からなる領域。",
+      "answer": "ワークシート",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 178,
+      "category": "表の作成",
+      "no": 2,
+      "question": "複数のワークシートをまとめて保存する Excelのファイルの単位。",
+      "answer": "ブック",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 179,
+      "category": "表の作成",
+      "no": 3,
+      "question": "リボン最上部のタブが並んだ領域で、「ファイル」「ホーム」「挿入」など機能ごとに分類されている。",
+      "answer": "メニューバー",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 180,
+      "category": "表の作成",
+      "no": 4,
+      "question": "ワークシートを構成する一つひとつのマス目のこと。行と列の位置からワークシート内での場所を特定できる。",
+      "answer": "セル(セル番地)",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 181,
+      "category": "表の作成",
+      "no": 5,
+      "question": "ワークシートの横方向のセルの集まり",
+      "answer": "行",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 182,
+      "category": "表の作成",
+      "no": 6,
+      "question": "ワークシートの縦方向のセルの集まり",
+      "answer": "列",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 183,
+      "category": "表の作成",
+      "no": 7,
+      "question": "セルの縦の長さ。",
+      "answer": "行高",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 184,
+      "category": "表の作成",
+      "no": 8,
+      "question": "セルの横の長さ",
+      "answer": "列幅",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 185,
+      "category": "表の作成",
+      "no": 9,
+      "question": "数値にコンマや通貨記号を付けたり、パーセントスタイルにしたり、小数点以下の表示桁数を設定したりできる。",
+      "answer": "セルの表示形式",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 186,
+      "category": "表の作成",
+      "no": 10,
+      "question": "セル内のデータの位置で、横方向の左揃え、中央揃え,右揃えや縦方向の上揃え、上下中央揃え,下揃えなどがある。",
+      "answer": "文字位置",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 187,
+      "category": "表の作成",
+      "no": 11,
+      "question": "セル内のデータの向きで、横書き、縦書きのほか、斜めにも設定することができる",
+      "answer": "文字方向",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 188,
+      "category": "表の作成",
+      "no": 12,
+      "question": "複数のセルを合体させて、一つのセルのように扱えるようにすること",
+      "answer": "セル結合",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 189,
+      "category": "表の作成",
+      "no": 13,
+      "question": "選択したデータを、もとの場所に残したまま、別の場所に同じものを作成すること",
+      "answer": "複写",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 190,
+      "category": "表の作成",
+      "no": 14,
+      "question": "選択したデータを、もとの場所に残さずに、別の場所に同じものを作成すること。",
+      "answer": "移動",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 191,
+      "category": "表の作成",
+      "no": 15,
+      "question": "ワークシート上の表を見やすくするために、セルの外枠などに引く線のこと。",
+      "answer": "罫線",
+      "cluster": "表計算の基本・書式・編集"
+    },
+    {
+      "id": 192,
+      "category": "表の作成",
+      "no": 16,
+      "question": "計算式で、比較する条件を設定する際に用いる演算子。=<>などがある",
+      "answer": "比較演算子",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 193,
+      "category": "表の作成",
+      "no": 17,
+      "question": "計算式で、四則計算などに用いる演算子。+-*/^などがある",
+      "answer": "算術演算子",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 194,
+      "category": "表の作成",
+      "no": 18,
+      "question": "文字列を操作する演算子。&は複数の文字データを結合して一つの文字列にする。",
+      "answer": "文字列演算子",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 195,
+      "category": "表の作成",
+      "no": 19,
+      "question": "セルを移動したり複写したりした場合に、計算式のセル番地が自動的に変化するように列番号と行番号に$記号を付けないもの。",
+      "answer": "相対参照",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 196,
+      "category": "表の作成",
+      "no": 20,
+      "question": "セルを移動したり複写したりした場合に、もとの計算式のセル番地が変化しないように列番号と行番号に$記号を付けたもの。",
+      "answer": "絶対参照",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 197,
+      "category": "表の作成",
+      "no": 21,
+      "question": "セルを移動したり複写したりした場合に、もとの計算式のセル番地の列か行の一方が変化しないように、列番号か行番号の一方に$記号を付けたもの。",
+      "answer": "複合参照",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 198,
+      "category": "表の作成",
+      "no": 22,
+      "question": "セルの値を変更すると、計算式が自動的に改めて計算を行い、新しい計算結果を表示すること。",
+      "answer": "再計算",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 199,
+      "category": "表の作成",
+      "no": 23,
+      "question": "ある項目(列)を基準として、特定の規則に従って行を整列すること。",
+      "answer": "並べ替え",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 200,
+      "category": "表の作成",
+      "no": 24,
+      "question": "データを並べ替えるときに、その基準となる項目(列)のこと。",
+      "answer": "キー項目",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 201,
+      "category": "表の作成",
+      "no": 25,
+      "question": "データを並べ替えるときに、数値は小から大へ、文字列は50音順などの本来定められた順序に並べる方法。",
+      "answer": "昇順",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 202,
+      "category": "表の作成",
+      "no": 26,
+      "question": "データを並べ替えるときに、数値は大から小へ、文字列は50音順などの本来定められた順序とは逆に並べる方法。",
+      "answer": "降順",
+      "cluster": "演算子・参照・データ整理"
+    },
+    {
+      "id": 203,
+      "category": "関数の利用",
+      "no": 1,
+      "question": "定型の計算や複雑な演算を自動で行うために、あらかじめ表計算ソフトウェアに用意されている数式。",
+      "answer": "関数",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 204,
+      "category": "関数の利用",
+      "no": 2,
+      "question": "関数での演算に必要な、セル番地や計算式、数値、文字列などの情報。",
+      "answer": "引数",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 205,
+      "category": "関数の利用",
+      "no": 3,
+      "question": "セル範囲の合計を求める関数。",
+      "answer": "SUM",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 206,
+      "category": "関数の利用",
+      "no": 4,
+      "question": "セル範囲の平均値を求める関数。",
+      "answer": "AVERAGE",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 207,
+      "category": "関数の利用",
+      "no": 5,
+      "question": "セル範囲の最大値を求める関数。",
+      "answer": "MAX",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 208,
+      "category": "関数の利用",
+      "no": 6,
+      "question": "セル範囲の最小値を求める関数。",
+      "answer": "MIN",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 209,
+      "category": "関数の利用",
+      "no": 7,
+      "question": "セル範囲内での順位を求める関数。",
+      "answer": "RANK",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 210,
+      "category": "関数の利用",
+      "no": 8,
+      "question": "条件の真・偽を判定し、それぞれの場合に異なる処理をさせる関数。",
+      "answer": "IF",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 211,
+      "category": "関数の利用",
+      "no": 9,
+      "question": "セル範囲で、数値データが入力されたセルの件数を求める関数。",
+      "answer": "COUNT",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 212,
+      "category": "関数の利用",
+      "no": 10,
+      "question": "セル範囲で、空白のセル以外の、数値または文字が入力されたセルの件数を求める関数。",
+      "answer": "COUNTA",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 213,
+      "category": "関数の利用",
+      "no": 11,
+      "question": "数値の端数を四捨五入して、指定した桁数にする関数",
+      "answer": "ROUND",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 214,
+      "category": "関数の利用",
+      "no": 12,
+      "question": "数値の端数を切り上げて、指定した桁数にする関数。",
+      "answer": "ROUNDUP",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 215,
+      "category": "関数の利用",
+      "no": 13,
+      "question": "数値の端数を切り捨てて、指定した桁数にする関数。",
+      "answer": "ROUNDDOWN",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 216,
+      "category": "関数の利用",
+      "no": 14,
+      "question": "セルの文字数を求める関数。",
+      "answer": "LEN",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 217,
+      "category": "関数の利用",
+      "no": 15,
+      "question": "セルの左端から指定した数の文字を取り出す関数。",
+      "answer": "LEFT",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 218,
+      "category": "関数の利用",
+      "no": 16,
+      "question": "セルの右端から指定した数の文字を取り出す関数。",
+      "answer": "RIGHT",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 219,
+      "category": "関数の利用",
+      "no": 17,
+      "question": "セルの指定した文字位置から指定した数の文字を取り出す関数。",
+      "answer": "MID",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 220,
+      "category": "関数の利用",
+      "no": 18,
+      "question": "セルの文字データ(数字)を数値データに変換する関数。",
+      "answer": "VALUE",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 221,
+      "category": "関数の利用",
+      "no": 19,
+      "question": "日付と時刻を表す、1日を1とした連続した数値。",
+      "answer": "シリアル値",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 222,
+      "category": "関数の利用",
+      "no": 20,
+      "question": "現在の日付と時刻をシリアル値で表す関数",
+      "answer": "NOW",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 223,
+      "category": "関数の利用",
+      "no": 21,
+      "question": "現在の日付をシリアル値で表す関数",
+      "answer": "TODAY",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 224,
+      "category": "関数の利用",
+      "no": 22,
+      "question": "検索値を範囲の上端の行を左から右方向に検索し、行番号で指定したデータを参照する関数。",
+      "answer": "HLOOKUP",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 225,
+      "category": "関数の利用",
+      "no": 23,
+      "question": "検索値を範囲の左端の列を上から下方向に検索し、列番号で指定したデータを参照する関数。",
+      "answer": "VLOOKUP",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 226,
+      "category": "関数の利用",
+      "no": 24,
+      "question": "数値の小数点以下を切り捨てて、数値を超えない最大の整数を求める関数。",
+      "answer": "INT",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 227,
+      "category": "関数の利用",
+      "no": 25,
+      "question": "数値を除数で割った余り (剰余)を求める関数",
+      "answer": "MOD",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 228,
+      "category": "関数の利用",
+      "no": 26,
+      "question": "複数の条件がすべて成立するかを判定する関数。",
+      "answer": "AND",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 229,
+      "category": "関数の利用",
+      "no": 27,
+      "question": "複数の条件のうち、一つ以上が成立するかを判定する関数",
+      "answer": "OR",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 230,
+      "category": "関数の利用",
+      "no": 28,
+      "question": "条件が成立しないかを判定する関数。",
+      "answer": "NOT",
+      "cluster": "文字列・日付・検索・論理関数"
+    },
+    {
+      "id": 231,
+      "category": "関数の利用",
+      "no": 29,
+      "question": "ある関数の引数に関数を用いること。",
+      "answer": "関数のネスト(入れ子)",
+      "cluster": "集計・条件・丸め関数"
+    },
+    {
+      "id": 232,
+      "category": "グラフの作成",
+      "no": 1,
+      "question": "量の変化や大きさを表すのに適したグラフ",
+      "answer": "集合棒グラフ",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 233,
+      "category": "グラフの作成",
+      "no": 2,
+      "question": "複数の要素を一つの棒で表し、総量や総量に対する各データの比率を表すときに用いるグラフ",
+      "answer": "積み上げ棒グラフ",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 234,
+      "category": "グラフの作成",
+      "no": 3,
+      "question": "全体に対する各要素の構成比やその時間的変化を表すときに用いるグラフ。",
+      "answer": "100%積み上げ棒グラフ",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 235,
+      "category": "グラフの作成",
+      "no": 4,
+      "question": "時系列での変化を表すのに適したグラフ。",
+      "answer": "折れ線グラフ",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 236,
+      "category": "グラフの作成",
+      "no": 5,
+      "question": "内訳比率を表すのに適したグラフ。",
+      "answer": "円グラフ",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 237,
+      "category": "グラフの作成",
+      "no": 6,
+      "question": "円グラフで一部の項目を切り離して強調して示したもの",
+      "answer": "切り離し円グラフ",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 238,
+      "category": "グラフの作成",
+      "no": 7,
+      "question": "各項目間のバランスを表すのに適したグラフ。",
+      "answer": "レーダーチャート",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 239,
+      "category": "グラフの作成",
+      "no": 8,
+      "question": "グラフの縦軸と横軸を入れ替えること。",
+      "answer": "行/列の切り替え",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 240,
+      "category": "グラフの作成",
+      "no": 9,
+      "question": "グラフの表題を付ける部分。",
+      "answer": "タイトル",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 241,
+      "category": "グラフの作成",
+      "no": 10,
+      "question": "グラフの縦軸や横軸に付ける見出し",
+      "answer": "軸ラベル",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 242,
+      "category": "グラフの作成",
+      "no": 11,
+      "question": "作成したグラフの項目軸の順序を逆にすること",
+      "answer": "軸の反転",
+      "cluster": "グラフの種類・要素"
+    },
+    {
+      "id": 243,
+      "category": "グラフの作成",
+      "no": 12,
+      "question": "グラフの各要素を、色やパターンで区分して示した部分。",
+      "answer": "凡例",
+      "cluster": "グラフの種類・要素"
+    }
+  ]
+};
+
+    const STORAGE_KEY_WEAK = "ip_vocab_weak_ids_v1";
+    const STORAGE_KEY_MASTERED = "ip_vocab_mastered_ids_v1";
+
+    let state = {
+      modeType: "all", // "all" | "category" | "review"
+      modeLabel: "総合学習",
+      categoryName: null,
+      questions: [],
+      currentIndex: 0,
+      correctCount: 0,
+      answered: false,
+      sessionMistakes: [] // { term, selectedAnswer }
+    };
+
+    function getStoredSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveStoredSet(key, setObj) {
+      try {
+        localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Sample N unique items (for 50-question comprehensive mode)
+    function sampleUnique(pool, count) {
+      return shuffle(pool).slice(0, Math.min(count, pool.length));
+    }
+
+    // Sample N items allowing repeats when category size < 30 (per spec: 分野ごとの学習は問題を30問抽出（同じ問題が出てもＯＫ）)
+    function sampleWithCategoryRule(pool, count) {
+      const result = [];
+      while (result.length < count) {
+        const batch = shuffle(pool);
+        for (const item of batch) {
+          if (result.length < count) {
+            result.push(item);
+          }
+        }
+      }
+      return result;
+    }
+
+    // Generate 4 choices with similar-term distractors
+    function buildChoices(targetTerm) {
+      const correctAns = targetTerm.answer;
+      const allTerms = QUIZ_DATA.terms;
+
+      // Priority 1: Same semantic/lexical cluster (similar terms)
+      const sameCluster = Array.from(new Set(
+        allTerms
+          .filter(t => t.cluster === targetTerm.cluster && t.answer !== correctAns)
+          .map(t => t.answer)
+      ));
+
+      // Priority 2: Same category
+      const sameCategory = Array.from(new Set(
+        allTerms
+          .filter(t => t.category === targetTerm.category && t.answer !== correctAns && !sameCluster.includes(t.answer))
+          .map(t => t.answer)
+      ));
+
+      // Priority 3: Any other term
+      const others = Array.from(new Set(
+        allTerms
+          .filter(t => t.answer !== correctAns && !sameCluster.includes(t.answer) && !sameCategory.includes(t.answer))
+          .map(t => t.answer)
+      ));
+
+      const distractors = [];
+      for (const candidate of shuffle(sameCluster)) {
+        if (distractors.length < 3) distractors.push(candidate);
+      }
+      for (const candidate of shuffle(sameCategory)) {
+        if (distractors.length < 3) distractors.push(candidate);
+      }
+      for (const candidate of shuffle(others)) {
+        if (distractors.length < 3) distractors.push(candidate);
+      }
+
+      return shuffle([correctAns, ...distractors]);
+    }
+
+    function renderHome() {
+      const weakSet = getStoredSet(STORAGE_KEY_WEAK);
+      const masteredSet = getStoredSet(STORAGE_KEY_MASTERED);
+
+      document.getElementById("statTotal").textContent = QUIZ_DATA.totalTerms;
+      document.getElementById("statMastered").textContent = masteredSet.size;
+      document.getElementById("statWeak").textContent = weakSet.size;
+
+      const reviewBtn = document.getElementById("homeReviewBtn");
+      const reviewDesc = document.getElementById("homeReviewDesc");
+      if (weakSet.size > 0) {
+        reviewBtn.disabled = false;
+        reviewDesc.textContent = `未克服の間違えた問題が ${weakSet.size} 問あります（再チャレンジ）`;
+      } else {
+        reviewBtn.disabled = true;
+        reviewDesc.textContent = "現在、間違えた問題はありません";
+      }
+
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+      QUIZ_DATA.categories.forEach(cat => {
+        const count = QUIZ_DATA.terms.filter(t => t.category === cat).length;
+        const btn = document.createElement("button");
+        btn.className = "cat-btn";
+        btn.innerHTML = `
+          <span class="cat-name">${cat}</span>
+          <span class="cat-meta">
+            <span>収録: ${count}語</span>
+            <span style="color:var(--primary);font-weight:700;">30問出題 →</span>
+          </span>
+        `;
+        btn.onclick = () => startCategory(cat);
+        grid.appendChild(btn);
+      });
+    }
+
+    function showView(viewId) {
+      ["homeView", "quizView", "resultView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("headerHomeBtn").classList.toggle("hidden", viewId === "homeView");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      renderHome();
+      showView("homeView");
+    }
+
+    function beginSession(modeType, modeLabel, questionList, categoryName = null) {
+      state = {
+        modeType,
+        modeLabel,
+        categoryName,
+        questions: questionList,
+        currentIndex: 0,
+        correctCount: 0,
+        answered: false,
+        sessionMistakes: []
+      };
+      showView("quizView");
+      renderQuestion();
+    }
+
+    function startComprehensive() {
+      const qs = sampleUnique(QUIZ_DATA.terms, 50);
+      beginSession("all", "総合学習（50問）", qs);
+    }
+
+    function startCategory(catName) {
+      const pool = QUIZ_DATA.terms.filter(t => t.category === catName);
+      const qs = sampleWithCategoryRule(pool, 30);
+      beginSession("category", catName, qs, catName);
+    }
+
+    function startSavedMistakes() {
+      const weakSet = getStoredSet(STORAGE_KEY_WEAK);
+      const pool = QUIZ_DATA.terms.filter(t => weakSet.has(t.id));
+      if (pool.length === 0) return;
+      beginSession("review", `振り返り学習（${pool.length}問）`, shuffle(pool));
+    }
+
+    function retrySessionMistakes() {
+      if (state.sessionMistakes.length === 0) return;
+      const uniqueTerms = [];
+      const seen = new Set();
+      for (const m of state.sessionMistakes) {
+        if (!seen.has(m.term.id)) {
+          seen.add(m.term.id);
+          uniqueTerms.push(m.term);
+        }
+      }
+      beginSession("review", `振り返り再挑戦（${uniqueTerms.length}問）`, shuffle(uniqueTerms));
+    }
+
+    function retrySameMode() {
+      if (state.modeType === "all") {
+        startComprehensive();
+      } else if (state.modeType === "category" && state.categoryName) {
+        startCategory(state.categoryName);
+      } else {
+        startSavedMistakes();
+      }
+    }
+
+    function renderQuestion() {
+      const total = state.questions.length;
+      const idx = state.currentIndex;
+      const term = state.questions[idx];
+      state.answered = false;
+
+      document.getElementById("quizModePill").textContent = state.modeLabel;
+      document.getElementById("quizProgressText").textContent = `第 ${idx + 1} 問 / ${total} 問`;
+      document.getElementById("quizScoreText").textContent = `現在: ${state.correctCount * 2} 点`;
+      document.getElementById("progressFill").style.width = `${(idx / total) * 100}%`;
+
+      document.getElementById("qCategoryTag").textContent = `分野：${term.category}`;
+      document.getElementById("qText").textContent = term.question;
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.className = "feedback-box";
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.remove("show");
+      nextBtn.textContent = (idx + 1 === total) ? "結果を見る" : "次の問題へ";
+
+      const choices = buildChoices(term);
+      const choicesList = document.getElementById("choicesList");
+      choicesList.innerHTML = "";
+
+      const labels = ["ア", "イ", "ウ", "エ"];
+      choices.forEach((choiceText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `
+          <span class="choice-index">${labels[i]}</span>
+          <span>${choiceText}</span>
+        `;
+        btn.onclick = () => handleSelect(btn, choiceText, term);
+        choicesList.appendChild(btn);
+      });
+    }
+
+    function handleSelect(clickedBtn, selectedAnswer, term) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const isCorrect = selectedAnswer === term.answer;
+      const allBtns = document.querySelectorAll("#choicesList .choice-btn");
+
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        const text = btn.querySelector("span:last-child").textContent;
+        if (text === term.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      const weakSet = getStoredSet(STORAGE_KEY_WEAK);
+      const masteredSet = getStoredSet(STORAGE_KEY_MASTERED);
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackTitle = document.getElementById("feedbackTitle");
+      const feedbackAnswer = document.getElementById("feedbackAnswer");
+
+      if (isCorrect) {
+        state.correctCount += 1;
+        weakSet.delete(term.id);
+        masteredSet.add(term.id);
+        feedbackBox.className = "feedback-box show is-correct";
+        feedbackTitle.textContent = "⭕ 正解！（+2点）";
+        feedbackAnswer.innerHTML = `正解の用語：<strong>${term.answer}</strong>`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        weakSet.add(term.id);
+        state.sessionMistakes.push({ term, selectedAnswer });
+        feedbackBox.className = "feedback-box show is-wrong";
+        feedbackTitle.textContent = "❌ 不正解…";
+        feedbackAnswer.innerHTML = `正しい答え：<strong>${term.answer}</strong>`;
+      }
+
+      saveStoredSet(STORAGE_KEY_WEAK, weakSet);
+      saveStoredSet(STORAGE_KEY_MASTERED, masteredSet);
+
+      document.getElementById("quizScoreText").textContent = `現在: ${state.correctCount * 2} 点`;
+      document.getElementById("progressFill").style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+      document.getElementById("nextBtn").classList.add("show");
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const total = state.questions.length;
+      const maxScore = total * 2;
+      const earnedScore = state.correctCount * 2;
+      const pct = Math.round((earnedScore / maxScore) * 100);
+
+      document.getElementById("scoreCircle").style.setProperty("--pct", `${pct}%`);
+      document.getElementById("resultPoints").textContent = `${earnedScore}点`;
+      document.getElementById("resultMax").textContent = `/ ${maxScore}点満点`;
+      document.getElementById("resultSummary").textContent =
+        `${total}問中 ${state.correctCount}問正解（正答率 ${pct}%）`;
+
+      const retryMistakesBtn = document.getElementById("retryMistakesBtn");
+      const mistakeListCard = document.getElementById("mistakeListCard");
+      const mistakeList = document.getElementById("mistakeList");
+
+      if (state.sessionMistakes.length > 0) {
+        retryMistakesBtn.classList.remove("hidden");
+        retryMistakesBtn.textContent = `振り返り（間違えた ${state.sessionMistakes.length} 問に再チャレンジ）`;
+        mistakeListCard.classList.remove("hidden");
+        mistakeList.innerHTML = "";
+        state.sessionMistakes.forEach((m, i) => {
+          const div = document.createElement("div");
+          div.className = "mistake-item";
+          div.innerHTML = `
+            <div class="mistake-q">Q${i + 1}. ${m.term.question}</div>
+            <div>
+              <span class="mistake-your">あなたの解答: ${m.selectedAnswer}</span>
+              <span class="mistake-a">正解: ${m.term.answer}</span>
+            </div>
+          `;
+          mistakeList.appendChild(div);
+        });
+      } else {
+        retryMistakesBtn.classList.add("hidden");
+        mistakeListCard.classList.add("hidden");
+      }
+
+      showView("resultView");
+    }
+
+    // Initialize
+    renderHome();
+  </script>
+</body>
+</html>
